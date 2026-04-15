@@ -1,0 +1,22 @@
+{
+  "name": "7_short_url",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "start": "nodemon index.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "cookie-parser": "^1.4.7",
+    "ejs": "^5.0.1",
+    "express": "^5.2.1",
+    "mongoose": "^9.3.2",
+    "nanoid": "^5.1.7",
+    "nodemon": "^3.1.14",
+    "shortid": "^2.2.17",
+    "uuid": "^13.0.0"
+  }
+}

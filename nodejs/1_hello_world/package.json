@@ -1,0 +1,13 @@
+{
+  "name": "1_hello_world",
+  "version": "1.0.0",
+  "description": "",
+  "license": "ISC",
+  "author": "",
+  "type": "commonjs",
+  "main": "1_hello_world.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "youtube": "node 1_hello_world.js"
+  }
+}
