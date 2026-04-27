@@ -1,4 +1,7 @@
 import { Client, Events, GatewayIntentBits } from "discord.js";
+import dotenv from "dotenv";
+
+dotenv.config();
 
 const client = new Client({
   intents: [
@@ -32,5 +35,5 @@ client.on("interactionCreate", (interaction) => {
 });
 
 client.login(
-  "DISCORD_TOKEN_REMOVED",
+  process.env.DISCORD_TOKEN,
 );

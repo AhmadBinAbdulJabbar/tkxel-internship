@@ -1,4 +1,7 @@
 import { REST, Routes } from 'discord.js';
+import dotenv from 'dotenv';
+
+dotenv.config();
 
 const commands = [
   {
@@ -7,7 +10,7 @@ const commands = [
   },
 ];
 
-const rest = new REST({ version: '10' }).setToken("DISCORD_TOKEN_REMOVED");
+const rest = new REST({ version: '10' }).setToken(process.env.DISCORD_TOKEN);
 
 try {
   console.log('Started refreshing application (/) commands.');
