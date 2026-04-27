@@ -2,7 +2,8 @@ const express = require('express');
 const path = require('path');
 const cookieParser = require('cookie-parser');
 const { connectToMongoDB } = require('./connect');
-const { restrictToLoggedInUsersOnly, checkAuth} = require('./middlewares/auth');
+// const { restrictToLoggedInUsersOnly, checkAuth} = require('./middlewares/auth');
+const { checkAuthentication,restrictTo } = require('./middlewares/auth');
 
 const URL = require('./models/urls');
 
@@ -27,11 +28,12 @@ app.set('views', path.resolve("./views"));
 app.use(express.json());
 app.use(express.urlencoded({extended: false}));
 app.use(cookieParser());
+app.use(checkAuthentication);
 
 
 
-app.use("/url", restrictToLoggedInUsersOnly, urlRoute);
-app.use("/", checkAuth, staticRoute);
+app.use("/url", restrictTo(["NORMAL"]) ,urlRoute);
+app.use("/", staticRoute);
 app.use("/user", userRoute);
 
 
@@ -68,5 +70,5 @@ app.get("/:shortId", async (req, res) => {
     res.redirect(entry.redirectURL);
 });
 
-app.listen(PORT, () => console.log(`Server is running on port ${PORT}`));
+app.listen(PORT, () => console.log(`Server is running. Go to http://localhost:${PORT}`));
 
